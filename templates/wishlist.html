@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Mi Lista de Deseos - CraftBrew{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Mi Lista de Deseos</h2>
+    {% if current_user.wishlist.count() > 0 %}
+    <div class="row">
+        {% for product in current_user.wishlist %}
+        <div class="col-md-4 mb-4">
+            <div class="card product-card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/' + product.image_file) }}" class="card-img-top"
+                    alt="{{ product.name }}">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                    <h6 class="text-amber fw-bold">${{ "%.2f"|format(product.price) }}</h6>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                            class="btn btn-sm btn-outline-dark">Ver</a>
+                        <a href="{{ url_for('remove_from_wishlist', product_id=product.id) }}"
+                            class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">Tu lista de deseos está vacía. <a href="{{ url_for('shop') }}">Ir a la tienda</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

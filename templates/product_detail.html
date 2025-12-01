@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row animate-fade-up">
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4">
+            <img src="{{ url_for('static', filename='images/' + product.image_file) }}"
+                class="img-fluid rounded shadow-sm w-100" alt="{{ product.name }}"
+                onerror="this.src='https://images.unsplash.com/photo-1608270586620-248524c67de9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'">
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6 mb-4">
+            <h1 class="fw-bold display-5">{{ product.name }}</h1>
+            <p class="text-muted mb-2">Categoría: <span class="badge bg-secondary">{{ product.category }}</span></p>
+            <h3 class="text-amber fw-bold mb-4">${{ "%.2f"|format(product.price) }}</h3>
+            <p class="lead">{{ product.description }}</p>
+
+            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="d-flex gap-3 mt-4">
+                <input type="number" name="quantity" value="1" min="1" class="form-control text-center"
+                    style="width: 80px;">
+                <button type="submit" class="btn btn-amber btn-lg flex-grow-1">
+                    <i class="fas fa-cart-plus me-2"></i>Añadir al Carrito
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Reviews Section -->
+    <div class="row animate-fade-up delay-100">
+        <div class="col-md-8">
+            <h3 class="fw-bold mb-4">Reseñas y Opiniones</h3>
+
+            {% for review in product.reviews %}
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-bold">{{ review.author.username }}</h6>
+                        <small class="text-muted">{{ review.date_posted.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                    <div class="text-warning mb-2">
+                        {% for i in range(review.rating) %}
+                        <i class="fas fa-star"></i>
+                        {% endfor %}
+                        {% for i in range(5 - review.rating) %}
+                        <i class="far fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="mb-0">{{ review.comment }}</p>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-muted">No hay reseñas aún. ¡Sé el primero en opinar!</p>
+            {% endfor %}
+
+            <!-- Add Review Form -->
+            {% if current_user.is_authenticated %}
+            <div class="card mt-4 border-0 bg-light">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Deja tu opinión</h5>
+                    <form action="{{ url_for('add_review', product_id=product.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Calificación</label>
+                            <select class="form-select" name="rating" required>
+                                <option value="5">5 Estrellas - Excelente</option>
+                                <option value="4">4 Estrellas - Muy Buena</option>
+                                <option value="3">3 Estrellas - Buena</option>
+                                <option value="2">2 Estrellas - Regular</option>
+                                <option value="1">1 Estrella - Mala</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comentario</label>
+                            <textarea class="form-control" name="comment" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-amber">Publicar Reseña</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info mt-4">
+                <a href="{{ url_for('login') }}" class="alert-link">Inicia sesión</a> para dejar una reseña.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+    <div class="row mt-5 animate-fade-up delay-200">
+        <div class="col-12 mb-4">
+            <h3 class="fw-bold">Productos Relacionados</h3>
+        </div>
+        {% for related in related_products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <a href="{{ url_for('product_detail', product_id=related.id) }}" class="text-decoration-none text-dark">
+                    <img src="{{ url_for('static', filename='images/' + related.image_file) }}" class="card-img-top"
+                        alt="{{ related.name }}"
+                        onerror="this.src='https://images.unsplash.com/photo-1608270586620-248524c67de9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">{{ related.name }}</h5>
+                        <h6 class="text-amber fw-bold">${{ "%.2f"|format(related.price) }}</h6>
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

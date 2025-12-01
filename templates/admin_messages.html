@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Mensajes - Admin{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Mensajes de Contacto</h2>
+    <div class="list-group">
+        {% for msg in messages %}
+        <div class="list-group-item list-group-item-action flex-column align-items-start">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ msg.subject }}</h5>
+                <small>{{ msg.date_posted.strftime('%Y-%m-%d %H:%M') }}</small>
+            </div>
+            <p class="mb-1">{{ msg.message }}</p>
+            <small>De: {{ msg.name }} ({{ msg.email }})</small>
+        </div>
+        {% else %}
+        <p>No hay mensajes.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

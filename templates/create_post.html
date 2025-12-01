@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - CraftBrew{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">{{ title }}</h2>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Título</label>
+                    <input type="text" name="title" class="form-control" value="{{ post.title if post else '' }}"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contenido</label>
+                    <textarea name="content" class="form-control" rows="10"
+                        required>{{ post.content if post else '' }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-amber">Guardar</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

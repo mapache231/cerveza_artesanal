@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center animate-fade-up">
+        <div class="col-md-8 text-center">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success display-1"></i>
+                    </div>
+                    <h2 class="fw-bold mb-3">¡Pedido Recibido!</h2>
+                    <p class="lead text-muted mb-4">Gracias por tu compra. Tu pedido #{{ order.id }} ha sido registrado.
+                    </p>
+
+                    <div class="alert alert-light border mb-4">
+                        <h5 class="fw-bold">Resumen del Pedido</h5>
+                        <p class="mb-0">Total a Pagar: <span class="text-amber fw-bold">${{
+                                "%.2f"|format(order.total_price) }}</span></p>
+                    </div>
+
+                    <p class="mb-4">Para finalizar tu compra y coordinar el pago/envío, por favor envíanos los detalles
+                        de tu pedido por WhatsApp.</p>
+
+                    <a href="https://wa.me/5211234567890?text={{ whatsapp_message }}" target="_blank"
+                        class="btn btn-success btn-lg">
+                        <i class="fab fa-whatsapp me-2"></i>Enviar Pedido por WhatsApp
+                    </a>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('home') }}" class="text-muted text-decoration-none">Volver al Inicio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5 animate-fade-up">
+        <h1 class="fw-bold display-4">Nuestra Selección</h1>
+        <p class="lead text-muted">Explora nuestras cervezas artesanales premium.</p>
+    </div>
+
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-md-3 mb-4 animate-fade-up delay-100">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Buscar</h5>
+                    <form action="{{ url_for('shop') }}" method="GET" class="mb-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="q" placeholder="Buscar cerveza..."
+                                value="{{ request.args.get('q', '') }}">
+                            <button class="btn btn-amber" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </form>
+
+                    <h5 class="fw-bold mb-3">Categorías</h5>
+                    <div class="list-group list-group-flush">
+                        <a href="{{ url_for('shop') }}"
+                            class="list-group-item list-group-item-action {% if not request.args.get('category') %}active bg-amber border-0{% endif %}">Todas</a>
+                        <a href="{{ url_for('shop', category='IPA') }}"
+                            class="list-group-item list-group-item-action {% if request.args.get('category') == 'IPA' %}active bg-amber border-0{% endif %}">IPA</a>
+                        <a href="{{ url_for('shop', category='Stout') }}"
+                            class="list-group-item list-group-item-action {% if request.args.get('category') == 'Stout' %}active bg-amber border-0{% endif %}">Stout</a>
+                        <a href="{{ url_for('shop', category='Lager') }}"
+                            class="list-group-item list-group-item-action {% if request.args.get('category') == 'Lager' %}active bg-amber border-0{% endif %}">Lager</a>
+                        <a href="{{ url_for('shop', category='Ale') }}"
+                            class="list-group-item list-group-item-action {% if request.args.get('category') == 'Ale' %}active bg-amber border-0{% endif %}">Ale</a>
+                        <a href="{{ url_for('shop', category='Porter') }}"
+                            class="list-group-item list-group-item-action {% if request.args.get('category') == 'Porter' %}active bg-amber border-0{% endif %}">Porter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="col-md-9">
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100 border-0 shadow-sm position-relative">
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('add_to_wishlist', product_id=product.id) }}"
+                            class="btn btn-sm btn-light rounded-circle position-absolute top-0 end-0 m-2 shadow-sm"
+                            style="z-index: 10;" title="Agregar a lista de deseos">
+                            <i class="far fa-heart text-danger"></i>
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                            class="text-decoration-none text-dark">
+                            <img src="{{ url_for('static', filename='images/' + product.image_file) }}"
+                                class="card-img-top" alt="{{ product.name }}"
+                                onerror="this.src='https://images.unsplash.com/photo-1608270586620-248524c67de9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                                <p class="card-text text-muted small">{{ product.description[:100] }}...</p>
+                                <h6 class="text-amber fw-bold mb-3">${{ "%.2f"|format(product.price) }}</h6>
+                            </div>
+                        </a>
+                        <div class="card-footer bg-white border-0 pb-3">
+                            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST"
+                                class="d-flex justify-content-center align-items-center gap-2">
+                                <input type="number" name="quantity" value="1" min="1"
+                                    class="form-control form-control-sm text-center" style="width: 60px;">
+                                <button type="submit" class="btn btn-outline-amber btn-sm btn-add-cart">
+                                    <i class="fas fa-cart-plus"></i> Añadir
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No hay productos disponibles por el momento.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if products.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="{{ url_for('shop', page=products.prev_num, q=request.args.get('q'), category=request.args.get('category')) }}">Anterior</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+                    {% endif %}
+
+                    {% for page_num in products.iter_pages(left_edge=1, right_edge=1, left_current=1,
+                    right_current=2) %}
+                    {% if page_num %}
+                    {% if products.page == page_num %}
+                    <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                    {% else %}
+                    <li class="page-item"><a class="page-link"
+                            href="{{ url_for('shop', page=page_num, q=request.args.get('q'), category=request.args.get('category')) }}">{{
+                            page_num }}</a></li>
+                    {% endif %}
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% if products.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="{{ url_for('shop', page=products.next_num, q=request.args.get('q'), category=request.args.get('category')) }}">Siguiente</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link">Siguiente</span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+{% endblock %}

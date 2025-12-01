@@ -1,0 +1,121 @@
+:root {
+    --primary-color: #ffc107;
+    /* Amber */
+    --secondary-color: #1a1a1a;
+    /* Dark Gray */
+    --bg-color: #121212;
+    /* Almost Black */
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f8f9fa;
+    /* Light mode default for content areas, but we'll use dark sections */
+    color: #333;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Utilities */
+.text-amber {
+    color: var(--primary-color) !important;
+}
+
+.bg-darker {
+    background-color: var(--bg-color);
+}
+
+.btn-amber {
+    background-color: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-amber:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+.btn-outline-amber {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 10px 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-amber:hover {
+    background-color: var(--primary-color);
+    color: #000;
+}
+
+/* Navbar */
+.glass-nav {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1518176258769-f227c798150e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Cards */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Animations */
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

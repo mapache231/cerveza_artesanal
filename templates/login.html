@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-darker text-white border-0 shadow-lg animate-fade-up">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 fw-bold">Iniciar Sesión</h2>
+                    <form method="POST" action="">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-amber">Entrar</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small class="text-white-50">¿No tienes cuenta? <a href="{{ url_for('register') }}"
+                                class="text-amber">Regístrate</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

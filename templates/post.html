@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - CraftBrew{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <article>
+        <h1 class="mb-3">{{ post.title }}</h1>
+        <div class="text-muted mb-4">
+            Publicado el {{ post.date_posted.strftime('%Y-%m-%d') }} por {{ post.author.username }}
+            {% if post.author == current_user or current_user.is_admin %}
+            <div class="mt-2">
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('update_post', post_id=post.id) }}">Editar</a>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#deleteModal">Eliminar</button>
+            </div>
+            {% endif %}
+        </div>
+        <div class="content fs-5">
+            {{ post.content }}
+        </div>
+    </article>
+
+    <!-- Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Eliminar Publicación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Estás seguro de que quieres eliminar esta publicación?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="POST">
+                        <input class="btn btn-danger" type="submit" value="Eliminar">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
